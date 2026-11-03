@@ -27,6 +27,13 @@ npm run build
 npm run preview
 ```
 
+## Deployed site (GitHub Pages)
+
+**Play the site here (static web page hosted by GitHub Pages, not the repo file browser):**  
+https://pages.github.khoury.northeastern.edu/irensuzy/arcade_project_2_cs6510/
+
+The **`docs/`** folder holds the **built** HTML, CSS, and JavaScript for that link. GitHub Pages serves those files; it does not run `npm run build` for you. Edit the app in **`src/`** as usual; when you update the live site, run `npm run build:pages` and commit the updated **`docs/`** on the **`deploy`** branch.
+
 ## Dependencies
 
 2048 game logic comes from the published package [`@irensuzy/arcade-core`](https://www.npmjs.com/package/@irensuzy/arcade-core).
