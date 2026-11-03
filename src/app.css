@@ -1,0 +1,203 @@
+/* custom properties*/
+:root{
+    /* color for majority background & main text*/
+    /*Neutral color ramp*/
+    --color-bg:#f7f3e8;
+    --color-nav:#fffdf9;      
+    --color-text: #2b231d;        
+    --color-text-other: #5e544c;        
+    --color-border: #d1c7b7;
+    --color-accent:#8c5b05;
+    --color-button:#1b4332;
+
+    /*spacing scale*/
+    --space-1: 0.25rem; /*  4px */
+    --space-2: 0.5rem;  /*  8px */
+    --space-3: 1rem;    /*  16px */
+    --space-4: 1.5rem;  /*  24px */
+    --space-5: 2rem;   /*  32px */
+
+    /*font-family*/
+    --font-family: Georgia, serif;
+
+    /* 2048 tiles: one gold hue, lighter to darker */
+    --tile-2: #f4ecd8;
+    --tile-4: #ead9b0;
+    --tile-8: #d9c07a;
+    --tile-16: #c4a24a;
+    --tile-32: #a87d1c;
+    --tile-64: #8c5b05;
+    --tile-128: #6f4804;
+    --tile-256: #573803;
+    --tile-512: #432b02;
+    --tile-1024: #322001;
+    --tile-2048: #241801;
+}
+/* boader box*/
+*, *::before, *::after{
+    box-sizing: border-box;
+}
+/* body*/
+body{
+    font-family: var(--font-family);
+    font-size: 1rem;
+    line-height: 1.5;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    min-height: 100vh;  /* to keep footer at the bottom, the body height should be 100%*/
+    display: flex;
+    flex-direction: column; /* keep footer at the bottom*/
+    margin: 0;
+}
+/* header*/
+h1, h2, h3, h4 {
+    line-height: 1.2;
+    text-wrap: balance;
+    color: var(--color-text);
+    font-family: cursive,Garamond,Georgia, serif;
+}
+/* content*/
+p {
+  text-wrap: pretty;
+  color: var(--color-text-other);
+}
+
+ul,ol{
+    color: var(--color-text-other);
+}
+
+/*main*/
+main{
+    /* to perfect moblie*/
+    width:100%;
+    max-width: 65ch;
+    margin: 0 auto;
+    padding: var(--space-3);
+    display: flex;
+    flex-direction: column;
+}
+
+main h1 {
+    margin-bottom: var(--space-3);
+}
+
+main section {
+    margin-bottom: var(--space-4);
+}
+
+/*navigation*/
+/* background color for nav*/
+header{
+    width: 100%;
+    background-color: var(--color-nav);
+    position: sticky;
+    top:0;
+}
+
+nav{
+    max-width: 65ch;
+    margin: 0 auto;
+    padding: 0 var(--space-3);
+}
+/* links*/
+nav ul{
+    gap: var(--space-3);
+    align-items: center;
+    display: flex; /* in row*/
+    list-style: none; /*remove list style*/
+    margin: 0;
+    padding: 0;
+}
+
+nav a{
+    align-items: center;
+    min-height: 44px; /* tap targets*/
+    display: inline-flex; /*flexbox*/
+    font-weight: 700;
+    text-decoration: none; /*remove default style*/
+    padding: 0 var(--space-2);
+    color: var(--color-accent);
+}
+
+nav a:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+nav a.active{
+    background-color: var(--color-accent);
+    color: var(--color-nav);
+    border-radius: 4px;
+}
+
+/*footer*/
+footer {
+  width: 100%;  
+  background-color: var(--color-nav);       
+  padding: var(--space-3) 0;                  
+}
+
+footer p {
+  max-width: 65ch;                              
+  margin: 0 auto;                               
+  padding: 0 var(--space-3);                  
+  text-align: center;                          
+  font-size: 1rem;                        
+  color: var(--color-text-other);               
+}
+
+/*article -- card component*/
+article{
+    background-color: var(--color-nav);
+    border-color:1 px var(--color-border);
+    border-radius: 8px;
+    padding: var(--space-4);
+    margin-top: var(--space-2);
+    margin-bottom: var(--space-3);
+    color: var(--color-accent);
+    font-size: 1.25rem;
+    line-height: 1.6;
+    font-family: cursive,Garamond, Georgia, serif;
+}
+
+article a{
+    color: var(--color-button);
+    font-weight: 600;
+}
+
+/*for mobile*/
+@media (max-width:480px) {
+    body{
+        padding-bottom:var(--space-5);
+    }
+    header{
+        position: fixed;
+        top:auto;
+        left:0;
+        right:0;
+        bottom:0
+    }
+    nav ul{
+        justify-content: space-between;
+        flex-wrap: wrap;
+    }
+    nav a{
+        flex:1;
+        justify-content: center;
+        padding:0;
+        font-size: 0.75rem;
+    }
+}
+
+.plants-banner {
+    width: 100%;
+    margin-top: auto;
+}
+
+.plants-banner img {
+    display: block;
+    width: 100%;
+    height: 9rem;
+    object-fit: cover;
+    object-position: center;
+}
