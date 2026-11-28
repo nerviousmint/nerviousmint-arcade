@@ -73,7 +73,7 @@
 
 	{#if isParticipant}
 		<div class="board-pair">
-			<BattleshipBoard title="My fleet" board={data.game.ownBoard} mode="own" canShoot={false} />
+			<BattleshipBoard title="My fleet" board={data.game.ownBoard} mode="own" canShoot={false} sunkShips={data.game.ownSunkShips} />
 			<BattleshipBoard
 				title="Shots at opponent"
 				board={data.game.opponentBoard}
