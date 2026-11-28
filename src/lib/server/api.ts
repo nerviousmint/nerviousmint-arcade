@@ -1,3 +1,4 @@
+import { STATUS_CODES } from 'node:http';
 import { API_BASE_URL } from '$app/env/private';
 
 type ApiOptions = {
@@ -36,32 +37,32 @@ export async function apiRequest(
         body = JSON.stringify(options.body);
     }
 
-    let response;
+    const method = options.method || 'GET';
+    let response: Response | undefined;
     try {
-        response = await fetch(`${apiBaseUrl}${path}`, {
-            method: options.method || 'GET',
-            headers,
-            body
+        response = await fetch(`${apiBaseUrl}${path}`, { method, headers, body });
+        const responseText = await response.text();
+        return {
+            ok: response.ok,
+            status: response.status,
+            data: responseText ? JSON.parse(responseText) : null
+        };
+    } catch (error) {
+        const status = response && response.status >= 400 ? response.status : 500;
+        let message = error instanceof Error ? error.message : String(error);
+        if (response) {
+            const reason = response.statusText || STATUS_CODES[response.status];
+            const httpError = `${response.status} ${reason ?? ''}`.trimEnd();
+            message = response.ok ? `Invalid API response (HTTP ${httpError})` : httpError;
+        }
+        console.error('Arcade API request failed', method, path, status, {
+            renderId: response?.headers.get('rndr-id'),
+            gatewayId: response?.headers.get('cf-ray')
         });
-    } catch {
         return {
             ok: false,
-            status: 503,
-            data: { error: 'The game service is unavailable. Please try again.' }
+            status,
+            data: { error: message }
         };
     }
-    const responseText = await response.text();
-    let data;
-
-    try {
-        data = responseText ? JSON.parse(responseText) : null;
-    } catch {
-        data = { error: responseText || 'API returned an invalid response' };
-    }
-
-    return {
-        ok: response.ok,
-        status: response.status,
-        data
-    };
 }

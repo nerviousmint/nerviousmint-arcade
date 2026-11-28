@@ -95,7 +95,7 @@ header{
 }
 
 nav{
-    max-width: 65ch;
+    max-width: 72rem;
     margin: 0 auto;
     padding: 0 var(--space-3);
 }
@@ -302,10 +302,22 @@ article a{
     color: #1b4332;
 }
 
+.nav-account {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-inline-start: auto;
+    min-width: 0;
+    max-width: 100%;
+}
+
 .nav-user {
-    align-self: center;
     color: var(--color-text-other);
     font-size: 0.85rem;
+    max-width: 28ch;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .nav-button {
@@ -319,10 +331,8 @@ nav {
     flex-wrap: wrap;
 }
 
-nav form {
-    display: flex;
-    align-items: center;
-    padding: 0 var(--space-2);
+.nav-account form {
+    flex: 0 0 auto;
 }
 
 .lobby-page {
