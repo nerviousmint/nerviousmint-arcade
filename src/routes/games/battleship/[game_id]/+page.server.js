@@ -1,7 +1,8 @@
 import { error, fail, redirect } from '@sveltejs/kit';
 import { apiRequest } from '../../../../lib/server/api';
 
-export async function load({ cookies, fetch, params }) {
+export async function load({ cookies, depends, fetch, params }) {
+    depends(`arcade:game:${params.game_id}`);
     const sessionId = cookies.get('arcade_session');
     const [gameResponse, userResponse] = await Promise.all([
         apiRequest(fetch, `/api/games/${encodeURIComponent(params.game_id)}`, { sessionId }),
