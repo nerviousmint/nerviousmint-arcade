@@ -1,7 +1,3 @@
-<script>
-	import './puzzle.css';
-</script>
-
 <main>
         <h1>The Mini Crossword</h1>
         <!--theme hint-->
@@ -149,3 +145,55 @@
         </div>
     </details>
     </main>
+
+<style>
+	.crossword-container {
+		display: grid;
+		grid-template-columns: repeat(5, minmax(44px, 1fr));
+		gap: 0;
+		width: fit-content;
+		margin: 0 auto;
+	}
+
+	.crossword-container .block {
+		background-color: black;
+	}
+
+	.crossword-container .grid {
+		background-color: var(--color-bg);
+		border: 1px black solid;
+		position: relative;
+		aspect-ratio: 1;
+		min-height: 0;
+		min-width: 0;
+	}
+
+	.grid input {
+		width: 100%;
+		height: 100%;
+		border: none;
+		background-color: transparent;
+		padding: 0;
+		text-align: center;
+	}
+
+	.crossword-container .grid[data-number]::before {
+		content: attr(data-number);
+		position: absolute;
+		top: 0;
+		left: 0;
+		font-size: 0.8rem;
+	}
+
+	@media (max-width: 480px) {
+		.crossword-container {
+			width: 100%;
+			max-width: 100%;
+			grid-template-columns: repeat(5, minmax(0, 1fr));
+		}
+	}
+
+	.grid input:focus {
+		outline: 3px solid var(--color-accent);
+	}
+</style>

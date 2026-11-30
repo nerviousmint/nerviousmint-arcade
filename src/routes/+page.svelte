@@ -29,3 +29,18 @@
 <div class="plants-banner">
     <img src="/images/plants_banner.png" alt="plants banner">
 </div>
+
+<style>
+	.plants-banner {
+		width: 100%;
+		margin-top: auto;
+	}
+
+	.plants-banner img {
+		display: block;
+		width: 100%;
+		height: 9rem;
+		object-fit: cover;
+		object-position: center;
+	}
+</style>

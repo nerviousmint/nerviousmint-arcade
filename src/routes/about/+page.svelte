@@ -1,7 +1,3 @@
-<script>
-	import './about.css';
-</script>
-
 <main>
     <h1> About Me</h1>
         <div class="intro">
@@ -38,3 +34,13 @@
         
         </section>
 </main>
+
+<style>
+	.education,
+	.working {
+		background-color: var(--color-nav);
+		border: 1px solid var(--color-border);
+		border-radius: 8px;
+		padding: var(--space-4);
+	}
+</style>

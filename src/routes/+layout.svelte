@@ -32,3 +32,24 @@
 {@render children()}
 
 <Footer />
+
+<style>
+	.page-loading {
+		position: fixed;
+		z-index: 10;
+		top: 0;
+		left: 0;
+		width: 100%;
+		padding: 0.35rem;
+		transform: translateY(-110%);
+		background: var(--color-button);
+		color: white;
+		text-align: center;
+		font-weight: 700;
+		transition: transform 120ms ease-out;
+	}
+
+	.page-loading.visible {
+		transform: translateY(0);
+	}
+</style>

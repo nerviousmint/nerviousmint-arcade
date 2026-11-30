@@ -96,3 +96,104 @@
 		</section>
 	{/if}
 </main>
+
+<style>
+	.lobby-page {
+		max-width: 72ch;
+		min-height: 65vh;
+	}
+
+	.lobby-heading,
+	.section-heading,
+	.game-card,
+	.lobby-actions {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-3);
+	}
+
+	.lobby-heading {
+		margin-bottom: var(--space-4);
+	}
+
+	.lobby-heading h1,
+	.section-heading h2,
+	.game-card h3,
+	.lobby-notice h2 {
+		margin: 0;
+	}
+
+	.lobby-heading p,
+	.section-heading p {
+		margin: var(--space-2) 0 0;
+	}
+
+	.lobby-section,
+	.lobby-notice {
+		margin: var(--space-4) 0;
+		border: 1px solid var(--color-border);
+		border-radius: 10px;
+		padding: var(--space-4);
+		background: var(--color-nav);
+	}
+
+	.lobby-notice {
+		max-width: 42ch;
+		margin: 3rem auto;
+	}
+
+	.lobby-actions {
+		justify-content: flex-start;
+		flex-wrap: wrap;
+		margin-top: var(--space-3);
+	}
+
+	.game-count {
+		display: grid;
+		place-items: center;
+		width: 2rem;
+		height: 2rem;
+		border-radius: 50%;
+		background: var(--color-bg);
+		color: var(--color-text);
+		font-weight: 700;
+	}
+
+	.game-list {
+		display: grid;
+		gap: var(--space-2);
+		margin-top: var(--space-3);
+	}
+
+	.game-card {
+		margin: 0;
+		border: 1px solid var(--color-border);
+		border-radius: 8px;
+		padding: var(--space-3);
+		background: white;
+	}
+
+	.game-status {
+		margin: 0 0 var(--space-1);
+		color: var(--color-accent);
+		font-size: 0.7rem;
+		font-weight: 700;
+		letter-spacing: 0.1em;
+	}
+
+	.empty-state {
+		margin: var(--space-3) 0 0;
+		border-radius: 8px;
+		padding: var(--space-3);
+		background: var(--color-bg);
+	}
+
+	@media (max-width: 480px) {
+		.lobby-heading,
+		.game-card {
+			align-items: flex-start;
+			flex-direction: column;
+		}
+	}
+</style>

@@ -12,3 +12,22 @@
 	<p>{page.error?.message || 'Please try again or return to the Battleship lobby.'}</p>
 	<a class="primary-button" href="/games/battleship">Back to Battleship lobby</a>
 </main>
+
+<style>
+	.error-page {
+		max-width: 52ch;
+		min-height: 65vh;
+		justify-content: center;
+		gap: var(--space-2);
+	}
+
+	.error-page h1,
+	.error-page p {
+		margin: 0;
+	}
+
+	.error-page :global(.primary-button) {
+		align-self: flex-start;
+		margin-top: var(--space-3);
+	}
+</style>

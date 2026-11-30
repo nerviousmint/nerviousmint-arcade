@@ -91,3 +91,60 @@
 		</div>
 	{/if}
 </main>
+
+<style>
+	.game-room {
+		max-width: 76ch;
+		min-height: 65vh;
+	}
+
+	.back-link {
+		align-self: flex-start;
+		margin-bottom: var(--space-3);
+		color: var(--color-button);
+		font-weight: 700;
+	}
+
+	.game-room h1 {
+		margin-top: 0;
+	}
+
+	.game-message,
+	.turn-message {
+		margin: var(--space-3) 0 var(--space-4);
+		border-radius: 8px;
+		padding: var(--space-3);
+		background: var(--color-nav);
+	}
+
+	.game-message h2,
+	.game-message p,
+	.turn-message p {
+		margin: 0;
+	}
+
+	.game-message p {
+		margin-top: var(--space-2);
+	}
+
+	.turn-message {
+		border-left: 4px solid var(--color-accent);
+	}
+
+	.board-pair {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--space-4);
+	}
+
+	.fleet-status {
+		margin-top: var(--space-3);
+		font-weight: 700;
+	}
+
+	@media (max-width: 620px) {
+		.board-pair {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

@@ -1,5 +1,4 @@
 <script>
-	import './2048.css';
 	import { move, spawn, hasMoves, score } from '@irensuzy/arcade-core';
 	import ScoreBoard from '#lib/components/ScoreBoard.svelte';
 	import GameBoard from '#lib/components/GameBoard.svelte';
@@ -126,3 +125,49 @@
 	</div>
 
 </main>
+
+<style>
+	.game {
+		max-width: 28rem;
+	}
+
+	.game-header {
+		margin-bottom: var(--space-3);
+	}
+
+	.game-header h1 {
+		margin-bottom: var(--space-1);
+		font-size: 2.5rem;
+		font-weight: 700;
+	}
+
+	.game-header p {
+		margin: 0;
+	}
+
+	.game-board-area {
+		width: 100%;
+		max-width: 26rem;
+		margin: 0 auto var(--space-4);
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-2);
+	}
+
+	.message {
+		font-size: 1.75rem;
+		font-weight: 700;
+		text-align: center;
+		color: var(--color-accent);
+	}
+
+	@media (max-width: 480px) {
+		.game {
+			max-width: 100%;
+		}
+
+		.game-board-area {
+			max-width: 100%;
+		}
+	}
+</style>

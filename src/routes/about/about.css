@@ -1,7 +1,0 @@
-.education,
-.working {
-    background-color: var(--color-nav);
-    border: 1px solid var(--color-border);
-    border-radius: 8px;
-    padding: var(--space-4);
-}

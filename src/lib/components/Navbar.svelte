@@ -27,3 +27,103 @@
 		{/if}
 	</nav>
 </header>
+
+<style>
+	header {
+		width: 100%;
+		background-color: var(--color-nav);
+		position: sticky;
+		top: 0;
+	}
+
+	nav {
+		max-width: 72rem;
+		margin: 0 auto;
+		padding: 0 var(--space-3);
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+	}
+
+	nav a {
+		align-items: center;
+		min-height: 44px;
+		display: inline-flex;
+		font-weight: 700;
+		text-decoration: none;
+		padding: 0 var(--space-2);
+		color: var(--color-accent);
+	}
+
+	nav a:focus-visible {
+		outline: 2px solid var(--color-accent);
+		outline-offset: 2px;
+	}
+
+	nav a.active {
+		background-color: var(--color-accent);
+		color: var(--color-nav);
+		border-radius: 4px;
+	}
+
+	.nav-account {
+		display: flex;
+		align-items: center;
+		gap: var(--space-2);
+		margin-inline-start: auto;
+		min-width: 0;
+		max-width: 100%;
+	}
+
+	.nav-user {
+		color: var(--color-text-other);
+		font-size: 0.85rem;
+		max-width: 28ch;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.nav-button {
+		min-height: 2.25rem;
+		border: 0;
+		border-radius: 6px;
+		padding: 0.25rem 0.75rem;
+		background: var(--color-button);
+		color: white;
+		font: inherit;
+		font-weight: 700;
+		cursor: pointer;
+	}
+
+	.nav-button:focus-visible {
+		outline: 3px solid var(--color-accent);
+		outline-offset: 2px;
+	}
+
+	.nav-account form {
+		flex: 0 0 auto;
+	}
+
+	.nav-button:disabled {
+		cursor: wait;
+		opacity: 0.7;
+	}
+
+	@media (max-width: 480px) {
+		header {
+			position: fixed;
+			top: auto;
+			left: 0;
+			right: 0;
+			bottom: 0;
+		}
+
+		nav a {
+			flex: 1;
+			justify-content: center;
+			padding: 0;
+			font-size: 0.75rem;
+		}
+	}
+</style>
