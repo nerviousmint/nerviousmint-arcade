@@ -1,4 +1,4 @@
-# arcade_project_2_cs6510
+# arcade_project_cs6510
 
 CS6510 Project 2 — SvelteKit arcade UI (2048, puzzle, about, contact).
 
