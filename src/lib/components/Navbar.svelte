@@ -10,6 +10,7 @@
 		<a href="/puzzle" class:active={page.url.pathname === '/puzzle'}>Puzzle</a>
 		<a href="/2048" class:active={page.url.pathname === '/2048'}>2048</a>
 		<a href="/games/battleship" class:active={page.url.pathname.startsWith('/games/battleship')}>Battleship</a>
+		<a href="/games/liars-dice" class:active={page.url.pathname.startsWith('/games/liars-dice')}>Liar's Dice</a>
 		<a href="/about" class:active={page.url.pathname === '/about'}>About</a>
 		<a href="/contact" class:active={page.url.pathname === '/contact'}>Contact</a>
 		{#if user}

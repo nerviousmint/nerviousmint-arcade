@@ -7,10 +7,9 @@
 </svelte:head>
 
 <main class="error-page">
-	<p class="eyebrow">ARCADE</p>
-	<h1>{page.status === 404 ? 'Game not found' : page.status === 503 ? 'Game service unavailable' : 'Something went wrong'}</h1>
-	<p>{page.error?.message || 'Please try again or return to the Battleship lobby.'}</p>
-	<a class="primary-button" href="/games/battleship">Back to Battleship lobby</a>
+	<h1>Something went wrong</h1>
+	<p>{page.error?.message || 'Please try again.'}</p>
+	<a class="primary-button" href="/">Home</a>
 </main>
 
 <style>
