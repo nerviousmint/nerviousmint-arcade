@@ -22,6 +22,9 @@
 		{#if page.url.searchParams.get('registered') === '1'}
 			<p class="form-success" role="status">Account created. You can log in now.</p>
 		{/if}
+		{#if page.url.searchParams.get('github') === 'failed'}
+			<p class="form-error" role="alert">GitHub login failed. Please try again.</p>
+		{/if}
 		{#if form?.error}
 			<p class="form-error" role="alert">{form.error}</p>
 		{/if}
@@ -35,6 +38,8 @@
 
 			<button type="submit" disabled={isSubmitting}>{isSubmitting ? 'Logging in…' : 'Log in'}</button>
 		</form>
+
+		<a class="github-login" href="/login/github">Log in with GitHub</a>
 
 		<p class="auth-switch">New to the arcade? <a href="/register">Create an account</a></p>
 	</section>
@@ -105,6 +110,25 @@
 	.auth-card button:disabled {
 		cursor: wait;
 		opacity: 0.7;
+	}
+
+	.github-login {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		min-height: 2.75rem;
+		margin-top: var(--space-2);
+		border: 1px solid var(--color-border);
+		border-radius: 6px;
+		padding: 0.5rem 1rem;
+		color: var(--color-text);
+		font-weight: 700;
+		text-decoration: none;
+	}
+
+	.github-login:focus-visible {
+		outline: 3px solid var(--color-accent);
+		outline-offset: 2px;
 	}
 
 	.auth-switch {

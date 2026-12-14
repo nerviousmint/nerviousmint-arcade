@@ -1,4 +1,5 @@
 <script>
+	import { page } from '$app/state';
 	let { form } = $props();
 	let isSubmitting = $state(false);
 	let email = $state('');
@@ -18,6 +19,11 @@
 		<h1>Create an account</h1>
 		<p>Sign up to play Battleship with a friend.</p>
 
+		{#if page.url.searchParams.get('github') === 'no-account'}
+			<p class="form-error" role="status">
+				No arcade account uses your GitHub email yet. Sign up with that email first, then you can log in with GitHub.
+			</p>
+		{/if}
 		{#if form?.error}
 			<p class="form-error" role="alert">{form.error}</p>
 		{/if}
