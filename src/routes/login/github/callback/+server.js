@@ -3,12 +3,13 @@ import { apiRequest } from '../../../../lib/server/api';
 
 //GET /login/github/callback?code=...&state=...
 export async function GET({ url, cookies, fetch }) {
+    // svelte kit get state from cookie
     const code = url.searchParams.get('code');
     const state = url.searchParams.get('state');
     const savedState = cookies.get('github_oauth_state');
     //state is one-time: delete it whatever happens
     cookies.delete('github_oauth_state', { path: '/login/github' });
-
+    // check code & state from user
     //user clicked Cancel on GitHub, or state does not match (possible CSRF)
     if (!code || !state || !savedState || state !== savedState) {
         redirect(303, '/login?github=failed');
