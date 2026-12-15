@@ -66,4 +66,3 @@ Liar's Dice rooms (`/games/liars-dice/[roomId]`) update live over a WebSocket. T
 4. From then on, the page receives `presence`, `state`, `reveal`, `gameover` and `error` messages, and sends moves.
 5. If the socket closes, `socket.js` repeats steps 2 and 3 with a new ticket. The server puts the player back in the same seat and sends their current private state.
 
-**Known limitations:** reconnects happen immediately, with no backoff. The client also reconnects after close code `4000` ("replaced by a newer connection"), so opening the same room with the same account in two tabs makes the tabs keep replacing each other. Use one tab per account.
