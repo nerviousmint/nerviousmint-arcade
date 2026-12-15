@@ -8,5 +8,10 @@ export const variables = defineEnvVars({
         schema: (value) => value,
         public: true,
 
-    }
+    
+    },
+
+    GITHUB_CLIENT_ID: { schema: (value) => value },
+    GITHUB_REDIRECT_URI: { schema: (value) => value },
+
 });
