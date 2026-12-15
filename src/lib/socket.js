@@ -1,4 +1,4 @@
-import { PUBLIC_WS_URL } from '$env/static/public';
+import { PUBLIC_WS_URL } from '$app/env/public';
 //connect to room with websocket
 //onMessage will be called when a message is received from the server
 export function connectToRoom(roomId, onMessage) {
@@ -35,7 +35,7 @@ export function connectToRoom(roomId, onMessage) {
 
     return {
         //send message to server 
-        send(type, payload) {
+        send(type, payload = { }) {
             if (!socket || socket.readyState !== WebSocket.OPEN) return;
             socket.send(JSON.stringify({ type, payload }));
         },

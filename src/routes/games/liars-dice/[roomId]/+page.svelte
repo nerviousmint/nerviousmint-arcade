@@ -1,7 +1,7 @@
 <script>
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
-	import { connectToRoom } from '$lib/socket.js';
+	import { connectToRoom } from '#lib/socket.js';
 
 	let { data } = $props();
 	let copied = $state(false);
