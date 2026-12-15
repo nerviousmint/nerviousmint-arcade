@@ -5,6 +5,8 @@ export const variables = defineEnvVars({
         schema: (value) => value
     },
     PUBLIC_WS_URL: {
-        schema: (value) => value
+        schema: (value) => value,
+        public: true,
+
     }
 });
