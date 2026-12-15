@@ -35,5 +35,5 @@ export async function GET({ url, cookies, fetch }) {
         secure: url.protocol === 'https:',
         maxAge: 60 * 60 * 24 * 7
     });
-    redirect(303, '/games/battleship');
+    redirect(303, '/games/liars-dice');
 }

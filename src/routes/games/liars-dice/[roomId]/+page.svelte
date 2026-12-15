@@ -20,6 +20,22 @@
 	const playing = $derived(state?.phase === 'play');
 	const over = $derived(state?.phase === 'over' || Boolean(winnerId));
 
+	function playerLabel(id) {
+		if (id === myId) return 'You';
+		const value = String(id ?? '');
+		return value.length > 8 ? `${value.slice(0, 8)}…` : value || 'Player';
+	}
+
+	function diceCount(player) {
+		return player.dicecount ?? player.diceCount ?? 0;
+	}
+
+	function diceSrc(face) {
+		const n = Number(face);
+		if (n >= 1 && n <= 6) return `/images/dice/${n}.svg`;
+		return '/images/dice/back.svg';
+	}
+
 	function handleMessage(msg) {
 		const type = msg.type;
 		const payload = msg.payload ?? msg;
@@ -90,14 +106,28 @@
 	<section class="panel">
 		<h2>Players</h2>
 		{#if players.length}
-			<ul>
+			<ul class="player-list">
 				{#each players as player (player.id)}
 					<li>
-						{player.id === myId ? 'You' : player.id}
-						{player.connected === false ? '(offline)' : '(online)'}
-						{#if playing}
-							· {player.dicecount ?? player.diceCount ?? 0} dice
-						{/if}
+						<div class="player-row">
+							<span>
+								{playerLabel(player.id)}
+								{player.connected === false ? '(offline)' : '(online)'}
+							</span>
+							{#if playing}
+								<div class="dice-row" aria-label="{diceCount(player)} dice">
+									{#if player.id === myId && state?.dice}
+										{#each state.dice as pip, i (i)}
+											<img class="die" src={diceSrc(pip)} alt="Die showing {pip}" />
+										{/each}
+									{:else}
+										{#each Array(diceCount(player)) as _, i (i)}
+											<img class="die" src="/images/dice/back.svg" alt="" />
+										{/each}
+									{/if}
+								</div>
+							{/if}
+						</div>
 					</li>
 				{/each}
 			</ul>
@@ -113,42 +143,41 @@
 	{/if}
 
 	{#if playing}
-		<p>Turn: {state.turn === myId ? 'you' : state.turn}</p>
-		{#if state.bid}
-			<p>Current bid: {state.bid.quantity} × face {state.bid.face}</p>
-		{:else}
-			<p>No bid yet.</p>
-		{/if}
-
-		{#if state.dice}
-			<p>Your dice: {state.dice.join(', ')}</p>
-		{/if}
-
-		{#if myTurn}
-			<form
-				onsubmit={(event) => {
-					event.preventDefault();
-					connection?.send('bid', { quantity: Number(quantity), face: Number(face) });
-				}}
-			>
-				<label>
-					Quantity
-					<input type="number" min="1" bind:value={quantity} />
-				</label>
-				<label>
-					Face
-					<input type="number" min="1" max="6" bind:value={face} />
-				</label>
-				<button class="primary-button" type="submit">Bid</button>
-			</form>
+		<section class="panel">
+			<h2>Game</h2>
+			<p>Turn: {playerLabel(state.turn)}</p>
 			{#if state.bid}
-				<button class="secondary-button" type="button" onclick={() => connection?.send('challenge')}>
-					Challenge
-				</button>
+				<p>Current bid: {state.bid.quantity} × face {state.bid.face}</p>
+			{:else}
+				<p>No bid yet.</p>
 			{/if}
-		{:else}
-			<p>Waiting for the other player.</p>
-		{/if}
+
+			{#if myTurn}
+				<form
+					onsubmit={(event) => {
+						event.preventDefault();
+						connection?.send('bid', { quantity: Number(quantity), face: Number(face) });
+					}}
+				>
+					<label>
+						Quantity
+						<input type="number" min="1" bind:value={quantity} />
+					</label>
+					<label>
+						Face
+						<input type="number" min="1" max="6" bind:value={face} />
+					</label>
+					<button class="primary-button" type="submit">Bid</button>
+				</form>
+				{#if state.bid}
+					<button class="secondary-button" type="button" onclick={() => connection?.send('challenge')}>
+						Challenge
+					</button>
+				{/if}
+			{:else}
+				<p>Waiting for the other player.</p>
+			{/if}
+		</section>
 	{/if}
 
 	{#if reveal}
@@ -160,7 +189,7 @@
 
 	{#if over}
 		<p class="form-success" role="status">
-			{winnerId === myId ? 'You won!' : `Winner: ${winnerId}`}
+			{winnerId === myId ? 'You won!' : `Winner: ${playerLabel(winnerId)}`}
 		</p>
 	{/if}
 </main>
@@ -207,6 +236,32 @@
 	.panel p,
 	.panel ul {
 		margin-top: var(--space-2);
+	}
+
+	.player-list {
+		list-style: none;
+		padding: 0;
+	}
+
+	.player-row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-2);
+		margin-top: var(--space-2);
+	}
+
+	.dice-row {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.35rem;
+	}
+
+	.die {
+		width: 2.25rem;
+		height: 2.25rem;
+		display: block;
 	}
 
 	.share-row,

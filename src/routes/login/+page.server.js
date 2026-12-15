@@ -23,6 +23,6 @@ export const actions = {
             maxAge: 60 * 60 * 24 * 7
         });
 
-        redirect(303, '/games/battleship');
+        redirect(303, '/games/liars-dice');
     }
 };

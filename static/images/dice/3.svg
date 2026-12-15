@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Die showing 3">
+  <rect x="2" y="2" width="60" height="60" rx="10" fill="#fffdf9" stroke="#1b4332" stroke-width="3"/>
+  <circle cx="20" cy="20" r="5.5" fill="#1b4332"/>
+  <circle cx="32" cy="32" r="5.5" fill="#1b4332"/>
+  <circle cx="44" cy="44" r="5.5" fill="#1b4332"/>
+</svg>

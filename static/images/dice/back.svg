@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Hidden die">
+  <rect x="2" y="2" width="60" height="60" rx="10" fill="#1b4332" stroke="#8c5b05" stroke-width="3"/>
+  <rect x="14" y="14" width="36" height="36" rx="6" fill="none" stroke="#f7f3e8" stroke-width="2"/>
+  <circle cx="32" cy="32" r="6" fill="#f7f3e8"/>
+</svg>
